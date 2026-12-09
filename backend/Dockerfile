@@ -11,7 +11,7 @@ RUN uv sync --locked --no-dev
 # Bake the FinBERT ONNX model into the image so containers start without network access.
 RUN uv run --no-dev python scripts/download_finbert.py --dest models/finbert
 
-FROM python:3.13-slim-bookworm@sha256:5024f48ba9441d4b13a95d3945abc6365538e3a31109833367a1923523c6efed
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
 WORKDIR /app
 RUN useradd --create-home --uid 10001 stockeye
 COPY --from=build --chown=stockeye:stockeye /app /app
